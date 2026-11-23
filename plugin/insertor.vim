@@ -29,7 +29,7 @@
 "       - TODO:if filetype vimwikiype)                        ➡️  insert ~/.vim/templates/wiki_page.txt    
 "       - TODO:if filetype resume .txt                        ➡️  insert ~/.vim/templates/resume.txt
 " ............................................................................................................
- 
+
 " ============================================================================================================
 " INSERT EMOJIS
 " ============================================================================================================
@@ -54,19 +54,22 @@ command! InsertEmojis call s:InsertEmojis()
 " -[ INSERT TIME FORMAT ]-------------------------------------------------------------------------------------
 fun! s:InsertTimeFormat()
     " Date Yesterday
-    silent! exe "%s/\{\{yes\}\}/".trim(system('date -d "yesterday" +%a'))."/gI"     | " {{yes}}      ='Sun'             CASE SENSITIVE
-    silent! exe "%s/\{\{YES\}\}/".trim(system('date -d "yesterday" +%A'))."/gI"     | " {{YES}}      ='Sunday'        CASE SENSITIVE
-    silent! exe "%s/\{\{yesterday\}\}/".trim(system('date -d "yesterday" +%F'))."/g"| " {{yesterday}}='2024-12-01'
+    silent! exe "%s/\{\{yes\}\}/".trim(system('date -d "yesterday" +%a'))."/gI"     | " Sun      ='Sun'          CASE SENSITIVE
+    silent! exe "%s/\{\{YES\}\}/".trim(system('date -d "yesterday" +%A'))."/gI"     | " Sunday      ='Sunday'       CASE SENSITIVE
+    silent! exe "%s/\{\{yesterday\}\}/".trim(system('date -d "yesterday" +%F'))."/g"| " 2026-11-22='2024-12-01'
+    " Diary Day Of the Week (Allow diaries editing at the wrong date)
+    silent! exe "%s/\{\{ddow\}\}/".trim(system('date -d "'.expand('%:t:r').'" +%a'))."/gI"                   | " {{ddow}}      ='Mon'          CASE SENSITIVE
+    silent! exe "%s/\{\{DDOW\}\}/".trim(system('date -d "'.expand('%:t:r').'" +%A'))."/gI"                   | " {{DDOW}}      ='Monday'       CASE SENSITIVE
     " Date Today
-    silent! exe "%s/\{\{day\}\}/".trim(system('date +%a'))."/gI"                    | " {{day}}      ='Mon'             CASE SENSITIVE
-    silent! exe "%s/\{\{DAY\}\}/".trim(system('date +%A'))."/gI"                    | " {{DAY}}      ='Monday'        CASE SENSITIVE
-    silent! exe "%s/\{\{today\}\}/".trim(system('date +%F'))."/g"                   | " {{today}}    ='2024-12-02'
+    silent! exe "%s/\{\{day\}\}/".trim(system('date +%a'))."/gI"                    | " Mon      ='Mon'           CASE SENSITIVE
+    silent! exe "%s/\{\{DAY\}\}/".trim(system('date +%A'))."/gI"                    | " Monday      ='Monday'        CASE SENSITIVE
+    silent! exe "%s/\{\{today\}\}/".trim(system('date +%F'))."/g"                   | " 2026-11-23    ='2024-12-02'
     " Time Now
-    silent! exe "%s/\{\{now\}\}/".trim(system('date +%T'))."/g"                     | " {{now}}      ='23:59:45'
+    silent! exe "%s/\{\{now\}\}/".trim(system('date +%T'))."/g"                     | " 22:01:57      ='23:59:45'
     " Date Tomorow
-    silent! exe "%s/\{\{tom\}\}/".trim(system('date -d "tomorrow" +%a'))."/gI"      | " {{tom}}      ='Tue'             CASE SENSITIVE
-    silent! exe "%s/\{\{TOM\}\}/".trim(system('date -d "tomorrow" +%A'))."/gI"      | " {{TOM}}      ='Tuesday'        CASE SENSITIVE
-    silent! exe "%s/\{\{tomorrow\}\}/".trim(system('date -d "tomorrow" +%F'))."/g"  | " {{tomorrow}} ='2024-12-03'
+    silent! exe "%s/\{\{tom\}\}/".trim(system('date -d "tomorrow" +%a'))."/gI"      | " Tue      ='Tue'           CASE SENSITIVE
+    silent! exe "%s/\{\{TOM\}\}/".trim(system('date -d "tomorrow" +%A'))."/gI"      | " Tuesday      ='Tuesday'       CASE SENSITIVE
+    silent! exe "%s/\{\{tomorrow\}\}/".trim(system('date -d "tomorrow" +%F'))."/g"  | " 2026-11-24 ='2024-12-03'
 endfun
 " -[ INSERT FILE INFOS ]--------------------------------------------------------------------------------------
 fun! s:InsertFileInfos()
@@ -106,7 +109,7 @@ command! InsertMatches call s:InsertAllMatches()
 " -[ LISTMATCHES ]--------------------------------------------------------------------------------------------
 " list all the matches.
 fun! ListMatches()
-    call complete(col('.'), [ '{{today}}', '{{day}}', '{{now}}', '{{yesterday}}', '{{yes}}', '{{file.name}}', '{{YES}}', '{{DAY}}', '{{tomorrow}}', '{{tom}}', '{{TOM}}', '{{folder.name}}', '{{folder.path}}', '{{file.NAME}}', '{{file.ext}}', '{{file.path}}', '{{how_to.title}}', '{{fix_it.title}}', '{{resume.title}}' ])
+    call complete(col('.'), [ '{{ddow}}', '{{DDOW}}', '{{today}}', '{{day}}', '{{now}}', '{{yesterday}}', '{{yes}}', '{{file.name}}', '{{YES}}', '{{DAY}}', '{{tomorrow}}', '{{tom}}', '{{TOM}}', '{{folder.name}}', '{{folder.path}}', '{{file.NAME}}', '{{file.ext}}', '{{file.path}}', '{{how_to.title}}', '{{fix_it.title}}', '{{resume.title}}' ])
     return ''
 endfun
 " -[ MAPPING ]------------------------------------------------------------------------------------------------
@@ -155,4 +158,3 @@ augroup Insert_templates
     "" Insert wiki_page.txt
     "autocmd filetype vimwiki if ( join(getline(1, '$')) ==# '' ) | call s:InsertTemplate('wiki_page') | endif
 augroup END
- 

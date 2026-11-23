@@ -1,4 +1,4 @@
-# {{file.name}} {{day}}
+# {{file.name}} {{ddow}}
 
 <!--Infos
 - Tags          :
