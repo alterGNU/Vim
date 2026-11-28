@@ -17,7 +17,10 @@
 # Today...
 
 ## ...🎯's Goals
-- Make progress in Hack-Vim and Fork-Vimwiki
+- Prepare for 42
+- Clean DATA
+    - Clean and merge wiki (Notes and diary)
+    - Create multiple save (SSD, Desktop, github, NAS)
 - Walk 10k step a day
 
 ## ...🔍 I Learned
@@ -34,8 +37,10 @@
 ### ✅ Tasks list (sort by project)
 - Home
     - Routine
-        - [ ] breakfirst & coffee
+        - [ ] breakfirst: ☕️
         - [ ] shower
+    - Chores
+        - [ ] cooking dinner
 - Wiki
     - Diary
         - [ ] Edit entries (yesterday Resume + today Objectifs)
