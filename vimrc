@@ -7,7 +7,6 @@
 "                                    \/     |_____| |_|  |_| |_|  \_\  \_____|                               "
 "                                                                                            by alterGNU     "
 " ========================================================================================================== "
- 
 " ============================================================================================================
 " CONFIGURATION
 " ============================================================================================================
@@ -174,7 +173,7 @@ Plug 'vimwiki/vimwiki'               " Personnal Wiki
 call plug#end()
 
 " =[ HEADER42 ]===============================================================================================
-let g:header42_interactive_menu = 'off'                         " Personnal g_var use to enable/desable choosing menu while searching for c or cpp header files
+let g:header42_interactive_menu = 'off'                        " Personnal g_var use to enable/desable choosing menu while searching for c or cpp header files
 " =[ NORMINETTE-VIM ]=========================================================================================
 " -[ GENERAL SETTINGS ]---------------------------------------------------------------------------------------
 let g:syntastic_aggregate_errors = 1                           " Check all checker that apply (c + norminette) then regroup then as one 
@@ -279,5 +278,7 @@ let g:vimwiki_list = [
 noremap <Leader>v<CR> <Plug>VimwikiVSplitLink
 " Open link in a new tab
 noremap <Leader><CR> <Plug>VimwikiTabDropLink
+" Copy in Clipboard register the actual file absolute path
+noremap YY :let @+=@%<CR>
 " =[ TAGBAR ]=================================================================================================
 nmap <F8> :TagbarToggle<CR>
