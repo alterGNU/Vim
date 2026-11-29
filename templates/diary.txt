@@ -35,16 +35,16 @@
 
 ## ...📌 I Did
 ### ✅ Tasks list (sort by project)
+- Wiki
+    - Diary
+        - [ ] Edit entries (yesterday Resume + today Objectifs)
 - Home
     - Routine
         - [ ] breakfirst: ☕️
         - [ ] shower
-    - Chores
-        - [ ] cooking dinner
-- Wiki
-    - Diary
-        - [ ] Edit entries (yesterday Resume + today Objectifs)
-
+    - Cooking
+        - [ ] Lunch :
+        - [ ] Dinner:
 ### ⌛ Schedule
 | Start | End   | Time  | Name                 | Description                                                |
 | ----- | ----- | ----- | -------------------- | ---------------------------------------------------------- |

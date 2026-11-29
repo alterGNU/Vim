@@ -18,34 +18,34 @@
     ```
 
 ## Mapping : ShortCuts
-| Modes  | ShortCuts              | Commands                      | Details-Comment                                                                 |
-| ------ | ---------------------- | ----------------------------- | ------------------------------------------------------------------------------  |
-| NORMAL | [F1]                   | `:Header42`                   | Insert header for 42 school project (see *config/header42.vim*)                 |
-| NORMAL | [F2]                   | `:Toggle`                     | Toggle all function in file by indentation                                      |
-| INSERT | [F3]+Imode             | `:ListMatches`                | Homemade Auto-completion function that display all matches availlable           |
-| NORMAL | [F5]                   | `:call g:SaveAndSourceFile()` | If not in vimrc file, save then source file (handy when working on vim files)   |
-| NORMAL | [F8]                   | `:TagbarToggle`               | Open the Tagbar window if it is closed, or close it if it is open.              |
-| NORMAL | [Leader]+[1]           | `:Titre1<CR>`                 | Transform the line under the cursor to a title1                                 |
-| NORMAL | [Leader]+[2]           | `:Titre2<CR>`                 | Transform the line under the cursor to a title2                                 |
-| NORMAL | [Leader]+[3]           | `:Titre2<CR>`                 | Transform the line under the cursor to a title3                                 |
-| NORMAL | [t]+[h]                | `:tab help<Space>`            | Open a new tab with help                                                        |
-| NORMAL | [t]+[m]+'x'            | `:tabm<Space>    `            | Move tab to 'x' (change tab order)                                              |
-| NORMAL | [t]+[s]+'name'         | `:vsplit<Space>  `            | Open file 'name' in a new tab, splitting verticaly the actual tab               |
-| NORMAL | [t]+[e]+'name'         | `:tabe<Space>    `            | Open file 'name' in a new tab                                                   |
-| NORMAL | [ctrl]+[s]             | `:write`                      | Save(write the buff to the file,even if buff empty:timestamp always update)     |
-| NORMAL | [ctrl]+[l]             | `:syn on+nohl+redraw+update`  | Active syntax-color, remove highlightning, redraw then update                   |
-| NORMAL | [;]+[;]                | `:%s:::gc`                    | Launch Search & Replace with options:[(`g`,global), (`c`,ask B4 change)]        |
-| NORMAL | [ctrl]+[t]+Nmode       | `:NERDTreeToggle`             | NERDTreeToggle                                                                  |
-| INSERT | [ctrl]+[t]+Imode       | `:????`                       | Indent line                                                                     |
-| NORMAL | [ctrl]+[f]             | `:NERDTreeFind`               | NERDTreeFind                                                                    |
-| NORMAL | [Leader]+[m]           | `:Tman<ss curseur>`           | Display in a new tab the help/man page of the word under the cursor             |
-| NORMAL | [Leader]+[v]+[m]       | `:Vman<ss curseur>`           | Display in a vertical split tab the help/man page of the word under the cursor  |
-| NORMAL | [Leader]+[Enter]       | `:VimwikiTabDropLink`         | Follow the vimwiki link under the cursor by opening it in a new tab             |
-| NORMAL | [Leader]+[v]+[Enter]   | `:VimWikiVSplit`              | Follow the link under the cursor in a vertical split tab                        |
-| VISUAL | [Leader]+[s]+[({*_...  | `g:SurroundVisualSelection`   | Surrond visual selected text with matching prefix and suffix () [] {} ** ...    |
-| NORMAL | [Y]+[Y]                | `:let @+=@%`                  | Copy actual file absolute path in clipboard register                            |
-| NORMAL | [Leader]+[s]+[L]       | `g:InsertRelativeLink`        | Append to line [relative_path_from_clipregister(relative_path_from_clipregister)|
-| VISUAL | [Leader]+[s]+[L]       | surrondator wrap Linkator     | Insert link [visually_selected_text(relative_path_from_clipregister)            |
+| Modes  | ShortCuts              | Commands                      | Details-Comment                                                                  |
+| ------ | ---------------------- | ----------------------------- | ------------------------------------------------------------------------------   |
+| NORMAL | [F1]                   | `:Header42`                   | Insert header for 42 school project (see *config/header42.vim*)                  |
+| NORMAL | [F2]                   | `:Toggle`                     | Toggle all function in file by indentation                                       |
+| INSERT | [F3]+Imode             | `:ListMatches`                | Homemade Auto-completion function that display all matches availlable            |
+| NORMAL | [F5]                   | `:call g:SaveAndSourceFile()` | If not in vimrc file, save then source file (handy when working on vim files)    |
+| NORMAL | [F8]                   | `:TagbarToggle`               | Open the Tagbar window if it is closed, or close it if it is open.               |
+| NORMAL | [Leader]+[1]           | `:Titre1<CR>`                 | Transform the line under the cursor to a title1                                  |
+| NORMAL | [Leader]+[2]           | `:Titre2<CR>`                 | Transform the line under the cursor to a title2                                  |
+| NORMAL | [Leader]+[3]           | `:Titre2<CR>`                 | Transform the line under the cursor to a title3                                  |
+| NORMAL | [t]+[h]                | `:tab help<Space>`            | Open a new tab with help                                                         |
+| NORMAL | [t]+[m]+'x'            | `:tabm<Space>    `            | Move tab to 'x' (change tab order)                                               |
+| NORMAL | [t]+[s]+'name'         | `:vsplit<Space>  `            | Open file 'name' in a new tab, splitting verticaly the actual tab                |
+| NORMAL | [t]+[e]+'name'         | `:tabe<Space>    `            | Open file 'name' in a new tab                                                    |
+| NORMAL | [ctrl]+[s]             | `:write`                      | Save(write the buff to the file,even if buff empty:timestamp always update)      |
+| NORMAL | [ctrl]+[l]             | `:syn on+nohl+redraw+update`  | Active syntax-color, remove highlightning, redraw then update                    |
+| NORMAL | [;]+[;]                | `:%s:::gc`                    | Launch Search & Replace with options:[(`g`,global), (`c`,ask B4 change)]         |
+| NORMAL | [ctrl]+[t]+Nmode       | `:NERDTreeToggle`             | NERDTreeToggle                                                                   |
+| INSERT | [ctrl]+[t]+Imode       | `:????`                       | Indent line                                                                      |
+| NORMAL | [ctrl]+[f]             | `:NERDTreeFind`               | NERDTreeFind                                                                     |
+| NORMAL | [Leader]+[m]           | `:Tman<ss curseur>`           | Display in a new tab the help/man page of the word under the cursor              |
+| NORMAL | [Leader]+[v]+[m]       | `:Vman<ss curseur>`           | Display in a vertical split tab the help/man page of the word under the cursor   |
+| NORMAL | [Leader]+[Enter]       | `:VimwikiTabDropLink`         | Follow the vimwiki link under the cursor by opening it in a new tab              |
+| NORMAL | [Leader]+[v]+[Enter]   | `:VimWikiVSplit`              | Follow the link under the cursor in a vertical split tab                         |
+| VISUAL | [Leader]+[s]+[({*_...  | `g:SurroundVisualSelection`   | Surrond visual selected text with matching prefix and suffix () [] {} ** ...     |
+| NORMAL | [Y]+[Y]                | `:let @+=@%`                  | Copy actual file absolute path in clipboard register                             |
+| NORMAL | [Leader]+[L]           | `g:InsertRelativeLink`        | Append to line [relative_path_from_clipregister(relative_path_from_clipregister) |
+| VISUAL | [Leader]+[L]           | surrondator wrap Linkator     | Insert link [visually_selected_text(relative_path_from_clipregister)             |
 
 ## Plugins (plugin manager:plug.vim)
 - `alexandregv/norminette-vim    ` : Norminette checking

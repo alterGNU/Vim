@@ -139,6 +139,11 @@ aug ForceRefresh
   au!
   au VimEnter,VimResume,BufEnter * exe "update"
 aug END
+
+" =[ AutoCompletion Omnifunc ]================================================================================
+" Omnifunc option spe. a fun. to be used for Prog. Lang. Spe. auto-completion using CTRL-X CTRL-O.
+autocmd FileType vim setlocal omnifunc=vimcomplete#Complete | " builtin for vimscript on vim9.1 version
+
 " =[  SWITCH CAPS<->ESCAP ]===================================================================================
 "au VimEnter * !xmodmap -e 'clear Lock' -e 'keycode 0x42 = Escape'
 "au VimLeave * !xmodmap -e 'clear Lock' -e 'keycode 0x42 = Caps_Lock'
