@@ -2,12 +2,12 @@
 " Surround Visual Selection
 " ============================================================================================================
 "
-" Fun, cmd and augroup that surround text with prefixe and suffixe
+" Fun, cmd and augroup that surround text with prefixe and suffixe: <pref><text><suff>
 "
 "
 " TODO:
-"   - [ ] Use a dictionnary instead of multiple mappings
 "   - [ ] Create a command
+"   - [ ] Use a dictionnary instead of multiple mappings
 " ============================================================================================================
 
 " ============================================================================================================
@@ -31,13 +31,16 @@ endfunction
 " MAPPING
 " ============================================================================================================
 vnoremap <leader>s[ :<C-u>call g:SurroundVisualSelection("[", "]")<CR>
+vnoremap <leader>s[[ :<C-u>call g:SurroundVisualSelection("[[", "]]")<CR>
 vnoremap <leader>s( :<C-u>call g:SurroundVisualSelection("(", ")")<CR>
 vnoremap <leader>s{ :<C-u>call g:SurroundVisualSelection("{", "}")<CR>
 vnoremap <leader>s' :<C-u>call g:SurroundVisualSelection("'", "'")<CR>
+vnoremap <leader>s` :<C-u>call g:SurroundVisualSelection("`", "`")<CR>
 vnoremap <leader>s" :<C-u>call g:SurroundVisualSelection('"', '"')<CR>
 vnoremap <leader>s* :<C-u>call g:SurroundVisualSelection("*", "*")<CR>
 vnoremap <leader>s** :<C-u>call g:SurroundVisualSelection("**", "**")<CR>
 vnoremap <leader>s_ :<C-u>call g:SurroundVisualSelection("_", "_")<CR>
 vnoremap <leader>s__ :<C-u>call g:SurroundVisualSelection("__", "__")<CR>
 vnoremap <leader>s/* :<C-u>call g:SurroundVisualSelection("/*", "*/")<CR>
-vnoremap <leader>s/* :<C-u>call g:SurroundVisualSelection("/*", "*/")<CR>
+vnoremap <leader>s/** :<C-u>call g:SurroundVisualSelection("/**", "**/")<CR>
+vnoremap <leader>s: :<C-u>call g:SurroundVisualSelection(":", ":")<CR>
