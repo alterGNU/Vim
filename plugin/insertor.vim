@@ -83,7 +83,7 @@ fun! s:InsertFileInfos()
 endfun
 " -[ INSERT SPECIAL FORMAT ]----------------------------------------------------------------------------------
 fun! s:InsertFiletypeTitle()
-    let l:file_name=expand('%:t')
+    let l:file_name=expand('%:t:r')
     " How_to:
     let l:how_to_title = substitute(substitute(l:file_name,"_"," ","g"),"how to ","","g")
     silent! exe "%s/\{\{how_to.title\}\}/"."How_to : ".toupper(l:how_to_title[0]).l:how_to_title[1:-4]."/gI"
@@ -120,6 +120,7 @@ inoremap <F3> <C-R>=ListMatches()<CR>
 " ============================================================================================================
 " =[ FUNCTIONS  ]=============================================================================================
 " -[ INSERT A SPECIFIC TEMPLATE ]-----------------------------------------------------------------------------
+" FIXME: InsertTemplate($DOTPATH/vim/templates/diary.txt) do not work!
 " if template_name is a available template, insert on line 0 then call InsertMatches and InsertEmojis commands
 fun! s:InsertTemplate(template_name)
     if a:template_name =~? ".txt"
