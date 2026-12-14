@@ -79,8 +79,16 @@ set smartcase                            | " ... unless we put write an upper-ca
 " ============================================================================================================
 " COMMANDS
 " ============================================================================================================
-" =[ VIMGREP  ]===============================================================================================
+" =[ Search Commands ]========================================================================================
+" Use quickfix feature
+" -[ By content in help text files ]--------------------------------------------------------------------------
+command! -nargs=+ Helpgrep tabnew | execute 'helpgrep' . <q-args> | copen
+" -[ By content -> Vimgrep() ]--------------------------------------------------------------------------------
 command! -nargs=+ Vimgrep tabnew | execute 'vimgrep' . <q-args> | copen
+" -[ By filename -> glob() ]----------------------------------------------------------------------------------
+" glob() has no case-insensitive flag. `:Glob quickfix` will not match **/*Quickfix* files
+" TO_REFACT: can be a fun s:Glob(pattern, path) to optionnaly specify what path to search from, without == .
+command! -nargs=1 Glob call setqflist([], 'r', {'items': map(glob('**/*' . <q-args> . '*', 0, 1), {_, v -> {'filename': v, 'lnum': 1}})}) | copen
 
 " ============================================================================================================
 " MAPPING
@@ -287,3 +295,4 @@ noremap <Leader><CR> <Plug>VimwikiTabDropLink
 noremap YY :let @+=@%<CR>
 " =[ TAGBAR ]=================================================================================================
 nmap <F8> :TagbarToggle<CR>
+
